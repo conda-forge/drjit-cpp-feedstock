@@ -1,20 +1,21 @@
 build_mode:
 - cpp
 c_compiler:
-- vs2022
+- vs
+c_compiler_version:
+- '2022'
 c_stdlib:
 - vs
 channel_sources:
-- conda-forge
-- conda-forge
-- conda-forge
 - conda-forge
 channel_targets:
 - conda-forge main
 cuda_compiler_version:
 - None
 cxx_compiler:
-- vs2022
+- vs
+cxx_compiler_version:
+- '2022'
 pin_run_as_build:
   python:
     min_pin: x.x
@@ -23,9 +24,5 @@ python:
 - 3.11.* *_cpython
 - 3.12.* *_cpython
 - 3.13.* *_cp313
-- 3.14.* *_cp314
 target_platform:
 - win-64
-zip_keys:
-- - python
-  - channel_sources
