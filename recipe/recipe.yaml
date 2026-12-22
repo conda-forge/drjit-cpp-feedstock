@@ -2,8 +2,8 @@ schema_version: 1
 
 context:
   name: drjit-cpp
-  version: "1.5.0"
-  build_number: 4
+  version: "1.6.0"
+  build_number: 0
   llvm_version: "21"
   accelerator_flavor: ${{ "cuda" if cuda_compiler_version != "None" else "cpu" }}
   accelerator_build_prefix: ${{ accelerator_flavor ~ (cuda_compiler_version | replace(".", "")) if accelerator_flavor == "cuda" else accelerator_flavor }}
@@ -14,7 +14,7 @@ recipe:
 
 source:
   - url: https://github.com/mitsuba-renderer/drjit/archive/v${{ version }}.tar.gz
-    sha256: 83f29297ecb541bc6725ef2b453eaae98f44f12555e451e7396e925d12105d00
+    sha256: 225ce547410b8121a8c5717367d244af878747d93bc3e42a5f37e2b99152dfbf
     patches:
       - patches/drjit/0001-Install-drjit-core-headers.patch
       - patches/drjit/0002-Fix-install-destination-paths.patch
