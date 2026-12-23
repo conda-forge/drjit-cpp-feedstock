@@ -1,0 +1,49 @@
+From: Jeongseok Lee <jeongseok@meta.com>
+Subject: [PATCH] Link nanobind statically
+
+Wheel builds force nanobind's split mode, which needs the nanobind-backend
+package at runtime. conda-forge does not have that package yet, so build one
+extension per Python version with nanobind linked in, as Dr.Jit 1.5.0 did.
+---
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index f5052c8..4497164 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -30,10 +30,8 @@ option(DRJIT_ENABLE_TESTS         "Build Dr.Jit test suite? (Warning, this takes
+ option(DRJIT_ENABLE_LEAK_WARNINGS "Emit DrJit and nanobind leak warnings? By default, leak warnings are disabled automatically when building PyPi wheels." ${DRJIT_ENABLE_LEAK_WARNINGS_DEFAULT})
+ option(DRJIT_SPLIT_MODE           "Build the Python extension in nanobind split mode? This requires the 'nanobind-backend' package at runtime." ON)
+ 
+-# Wheels are always built in split mode
+-if (SKBUILD)
+-  set(DRJIT_SPLIT_MODE ON)
+-endif()
++# conda-forge has no 'nanobind-backend' package yet, so link nanobind statically
++set(DRJIT_SPLIT_MODE OFF)
+ 
+ # ----------------------------------------------------------
+ #  Check if submodules have been checked out, or fail early
+diff --git a/pyproject.toml b/pyproject.toml
+index 6cd780a..b8853ad 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -14,8 +14,7 @@ name = "drjit"
+ dynamic = ["version", "readme"]
+ description = "Dr.Jit: A Just-In-Time Compiler for Differentiable Rendering"
+ dependencies = [
+-  "typing_extensions;python_version<\"3.11\"",
+-  "nanobind-backend>=1.0.0"
++  "typing_extensions;python_version<\"3.11\""
+ ]
+ requires-python = ">=3.10"
+ authors = [
+@@ -46,10 +45,6 @@ metadata.readme.provider = "scikit_build_core.metadata.fancy_pypi_readme"
+ cmake.verbose = true
+ logging.level = "INFO"
+ 
+-# Split mode targets the Python 3.10 stable ABI, so one wheel per platform
+-# covers every supported Python version
+-wheel.py-api = "cp310"
+-
+ 
+ [tool.cibuildwheel]
+ # Necessary to see build output from the actual compilation
